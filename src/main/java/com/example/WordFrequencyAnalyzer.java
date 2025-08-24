@@ -14,13 +14,10 @@ import java.util.stream.Collectors;
 public class WordFrequencyAnalyzer {
     public static void main(String[] args) {
         try {
-            // Input and Output Paths
-            //Path inputPath = Paths.get("src/main/resources/input.txt");
+
             Path outputDir = Paths.get("target/output");
             Path outputFile = outputDir.resolve("output.txt");
 
-            // Read file
-            //String content = Files.readString(inputPath);
 
             InputStream inputStream = WordFrequencyAnalyzer.class.getClassLoader().getResourceAsStream("input.txt");
 
@@ -30,7 +27,7 @@ public class WordFrequencyAnalyzer {
             }
 
             String content = new String(inputStream.readAllBytes());
-            // Process words: lowercase, remove punctuation
+
             String[] words = content.toLowerCase()
                     .replaceAll("[^a-z0-9\\s]", " ")
                     .split("\\s+");
